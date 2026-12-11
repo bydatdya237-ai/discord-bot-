@@ -1,1 +1,638 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAFIA - DIAA</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #100d10;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 40px 10px 25px;
+}
+
+header h1 {
+    color: #ff4545;
+    font-size: 36px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.developer {
+    position: fixed;
+    top: 12px;
+    right: 15px;
+    color: #ff7777;
+    font-size: 11px;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.panel {
+    background: #1c171b;
+    border: 1px solid #38252c;
+    border-radius: 17px;
+    padding: 20px;
+    margin-bottom: 16px;
+    animation: appear 0.35s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+label {
+    display: block;
+    color: #ddd;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    background: #100d10;
+    border: 1px solid #493039;
+    color: white;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 17px;
+}
+
+input:focus, select:focus {
+    border-color: #ff4545;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+    margin-top: 8px;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.primary {
+    background: #e63745;
+    color: white;
+}
+
+.primary:active {
+    background: #c52c39;
+}
+
+.secondary {
+    background: #30252b;
+    color: white;
+    border: 1px solid #56343e;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.player-count {
+    background: #100d10;
+    border: 1px solid #493039;
+    border-radius: 10px;
+    padding: 13px;
+    color: #ff7777;
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.game-title {
+    text-align: center;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.instruction {
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.player-number {
+    text-align: center;
+    color: #ff7777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    text-align: center;
+    font-size: 27px;
+    margin: 15px 0 25px;
+}
+
+.role-card {
+    background: #100d10;
+    border: 1px solid #62313b;
+    border-radius: 15px;
+    padding: 30px 15px;
+    text-align: center;
+    margin: 15px 0;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.role-name {
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.role-description {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.mafia { color: #ff4545; }
+.citizen { color: #62d99b; }
+.sheikh { color: #e5bd68; }
+.doctor { color: #65c9ff; }
+
+.progress {
+    height: 7px;
+    background: #33272c;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ff4545;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    text-align: center;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    color: #65545b;
+    font-size: 11px;
+    margin-top: 25px;
+    padding-bottom: 15px;
+}
+
+.small-note {
+    text-align: center;
+    color: #77666e;
+    font-size: 12px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="developer">المطور ضياء</div>
+
+<div class="container">
+
+<header>
+    <h1>🩸 المافيا</h1>
+    <p>هل تستطيع معرفة من المافيا؟</p>
+</header>
+
+<!-- الصفحة الرئيسية -->
+<section id="homePage">
+
+    <div class="panel">
+
+        <label>عدد اللاعبين</label>
+
+        <input
+            type="number"
+            id="playerCountInput"
+            min="3"
+            max="30"
+            value="6"
+            inputmode="numeric"
+            placeholder="أدخل عدد اللاعبين"
+        >
+
+        <div class="player-count" id="playerCount">
+            عدد اللاعبين: 6
+        </div>
+
+        <label>عدد المافيا 🩸</label>
+        <select id="mafiaCount">
+            <option value="1">1 مافيا</option>
+            <option value="2">2 مافيا</option>
+            <option value="3">3 مافيا</option>
+            <option value="4">4 مافيا</option>
+            <option value="5">5 مافيا</option>
+            <option value="6">6 مافيا</option>
+        </select>
+
+        <label>عدد الشيوخ 🕌</label>
+        <select id="sheikhCount">
+            <option value="0">بدون شيخ</option>
+            <option value="1">1 شيخ</option>
+            <option value="2">2 شيوخ</option>
+            <option value="3">3 شيوخ</option>
+        </select>
+
+        <label>عدد الأطباء 🩺</label>
+        <select id="doctorCount">
+            <option value="0">بدون دكتور</option>
+            <option value="1">1 دكتور</option>
+            <option value="2">2 أطباء</option>
+            <option value="3">3 أطباء</option>
+        </select>
+
+        <button class="primary" onclick="startGame()">
+            ابدأ اللعبة
+        </button>
+
+        <p class="small-note">
+            اختر عدد اللاعبين والأدوار، والباقي مواطنون صالحون.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- صفحة كشف الأدوار -->
+<section id="gamePage" class="hidden">
+
+    <div class="panel">
+
+        <h2 class="game-title">🎭 كشف الأدوار</h2>
+
+        <p class="instruction">
+            مرّر الجوال للاعب المطلوب، ثم اضغط على زر كشف الدور.
+            تأكد أن بقية اللاعبين لا يشاهدون الشاشة.
+        </p>
+
+        <div class="player-number" id="playerNumber"></div>
+
+        <h2 class="player-name" id="currentPlayer"></h2>
+
+        <div class="role-card" id="roleCard">
+            <div class="role-name">❓</div>
+            <div class="role-description">
+                اضغط على الزر لمعرفة دورك
+            </div>
+        </div>
+
+        <button class="primary" id="revealButton" onclick="revealRole()">
+            اكشف دورك
+        </button>
+
+        <button class="secondary hidden" id="nextButton" onclick="nextPlayer()">
+            مرّر الجوال للاعب التالي
+        </button>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p class="progress-text" id="progressText">
+            اللاعب 1 من 6
+        </p>
+
+    </div>
+
+</section>
+
+<!-- صفحة النهاية -->
+<section id="finishPage" class="hidden">
+
+    <div class="panel">
+
+        <h2 class="game-title">🎉 انتهى توزيع الأدوار!</h2>
+
+        <p class="instruction">
+            جميع اللاعبين عرفوا أدوارهم.
+            الآن يمكنكم بدء اللعب!
+        </p>
+
+        <div class="role-card">
+            <div class="role-name" style="color:#62d99b">
+                حظاً موفقاً
+            </div>
+
+            <div class="role-description">
+                لا تكشف دورك لأي لاعب آخر!
+            </div>
+        </div>
+
+        <button class="primary" onclick="endGame()">
+            إنهاء اللعبة والعودة للبداية
+        </button>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    MAFIA GAME • DIAA
+</div>
+
+</div>
+
+<script>
+
+let players = [];
+let currentIndex = 0;
+let revealed = false;
+
+// تحديث عدد اللاعبين
+const playerCountInput = document.getElementById("playerCountInput");
+
+playerCountInput.addEventListener("input", () => {
+
+    const count = Number(playerCountInput.value);
+
+    document.getElementById("playerCount").textContent =
+        "عدد اللاعبين: " + (count > 0 ? count : 0);
+
+});
+
+// خلط الأدوار عشوائياً
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+
+    }
+
+    return result;
+}
+
+// بدء اللعبة
+function startGame() {
+
+    const count = Number(playerCountInput.value);
+
+    if (!Number.isInteger(count) || count < 3 || count > 30) {
+        alert("أدخل عدد لاعبين من 3 إلى 30.");
+        return;
+    }
+
+    const mafia = Number(
+        document.getElementById("mafiaCount").value
+    );
+
+    const sheikh = Number(
+        document.getElementById("sheikhCount").value
+    );
+
+    const doctor = Number(
+        document.getElementById("doctorCount").value
+    );
+
+    const specialCount = mafia + sheikh + doctor;
+
+    if (specialCount >= count) {
+        alert("عدد الأدوار الخاصة كبير جداً! يجب ترك لاعب واحد على الأقل مواطن صالح.");
+        return;
+    }
+
+    // إنشاء الأدوار
+    let roles = [];
+
+    for (let i = 0; i < mafia; i++) {
+        roles.push("mafia");
+    }
+
+    for (let i = 0; i < sheikh; i++) {
+        roles.push("sheikh");
+    }
+
+    for (let i = 0; i < doctor; i++) {
+        roles.push("doctor");
+    }
+
+    while (roles.length < count) {
+        roles.push("citizen");
+    }
+
+    // خلط الأدوار
+    roles = shuffle(roles);
+
+    // إنشاء اللاعبين تلقائياً
+    players = [];
+
+    for (let i = 0; i < count; i++) {
+
+        players.push({
+            name: "اللاعب " + (i + 1),
+            role: roles[i]
+        });
+
+    }
+
+    currentIndex = 0;
+    revealed = false;
+
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("finishPage").classList.add("hidden");
+    document.getElementById("gamePage").classList.remove("hidden");
+
+    showPlayer();
+
+}
+
+// عرض اللاعب الحالي
+function showPlayer() {
+
+    revealed = false;
+
+    const player = players[currentIndex];
+
+    document.getElementById("playerNumber").textContent =
+        "اللاعب رقم " + (currentIndex + 1);
+
+    document.getElementById("currentPlayer").textContent =
+        player.name;
+
+    document.getElementById("roleCard").innerHTML = `
+        <div class="role-name">❓</div>
+        <div class="role-description">
+            دورك مخفي، اضغط اكشف دورك
+        </div>
+    `;
+
+    document.getElementById("revealButton").classList.remove("hidden");
+    document.getElementById("nextButton").classList.add("hidden");
+
+    const progress = (currentIndex / players.length) * 100;
+
+    document.getElementById("progressBar").style.width =
+        progress + "%";
+
+    document.getElementById("progressText").textContent =
+        "اللاعب " + (currentIndex + 1) + " من " + players.length;
+
+}
+
+// كشف الدور
+function revealRole() {
+
+    if (revealed) return;
+
+    revealed = true;
+
+    const player = players[currentIndex];
+
+    const roleInfo = {
+
+        mafia: {
+            name: "🩸 المافيا",
+            description: "أنت من فريق المافيا.",
+            className: "mafia"
+        },
+
+        citizen: {
+            name: "🟢 مواطن صالح",
+            description: "أنت من فريق المواطنين.",
+            className: "citizen"
+        },
+
+        sheikh: {
+            name: "🕌 الشيخ",
+            description: "أنت الشيخ.",
+            className: "sheikh"
+        },
+
+        doctor: {
+            name: "🩺 الدكتور",
+            description: "أنت الدكتور.",
+            className: "doctor"
+        }
+
+    };
+
+    const role = roleInfo[player.role];
+
+    document.getElementById("roleCard").innerHTML = `
+        <div class="role-name ${role.className}">
+            ${role.name}
+        </div>
+
+        <div class="role-description">
+            ${role.description}
+        </div>
+    `;
+
+    document.getElementById("revealButton").classList.add("hidden");
+
+    const nextButton = document.getElementById("nextButton");
+
+    nextButton.classList.remove("hidden");
+
+    if (currentIndex === players.length - 1) {
+        nextButton.textContent = "إنهاء توزيع الأدوار";
+    } else {
+        nextButton.textContent = "إخفاء الدور وتمرير الجوال";
+    }
+
+}
+
+// الانتقال للاعب التالي
+function nextPlayer() {
+
+    if (!revealed) return;
+
+    currentIndex++;
+
+    if (currentIndex >= players.length) {
+
+        document.getElementById("gamePage").classList.add("hidden");
+        document.getElementById("finishPage").classList.remove("hidden");
+
+        document.getElementById("progressBar").style.width = "100%";
+
+        return;
+    }
+
+    showPlayer();
+
+}
+
+// إنهاء اللعبة والعودة للبداية
+function endGame() {
+
+    players = [];
+    currentIndex = 0;
+    revealed = false;
+
+    document.getElementById("finishPage").classList.add("hidden");
+    document.getElementById("gamePage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+
+    document.getElementById("progressBar").style.width = "0%";
+
+}
+
+</script>
+
+</body>
+</html>
